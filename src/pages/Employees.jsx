@@ -32,10 +32,17 @@ export default function Employees() {
 
   useEffect(() => {
     const localData = localStorage.getItem("employees");
+
     if (localData) {
       setEmployees(JSON.parse(localData));
     } else {
-      setEmployees([]);
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then((res) => res.json())
+        .then((data) => {
+          setEmployees(data);
+          localStorage.setItem("employees", JSON.stringify(data));
+        })
+        .catch((err) => console.error("Failed to fetch users:", err));
     }
   }, []);
 
